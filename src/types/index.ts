@@ -73,20 +73,14 @@ export interface WorkItem {
 export interface FeaturedWorkItem {
   id: string;
   title: string;
-  category: string;
-  year?: string;
-  description: string;
-  services: string[];
+  disciplineTag: string;
+  summary: string;
   image: string;
   imageAlt: string;
   href: string;
-  ctaLabel: string;
   isExternal?: boolean;
-  verifiedMetric?: {
-    value: string;
-    label: string;
-  };
-  isFeatured?: boolean;
+  verifiedMetric?: string;
+  span?: 'wide' | 'compact';
 }
 
 export interface ProcessStep {

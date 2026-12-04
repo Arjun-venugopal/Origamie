@@ -1,6 +1,6 @@
 /* ==========================================================================
-   ORIGAMIE — SELECTED WORK / FEATURED PROJECTS HOMEPAGE SECTION
-   Midnight Navy (#050819) • Subtle Electric Blue Lighting (#3545F5)
+   ORIGAMIE — COMPACT SELECTED WORK BENTO GRID
+   Midnight Navy (#050819) • UI/UX, Web, Branding, Video Production & Social
    ========================================================================== */
 
 .section {
@@ -8,7 +8,7 @@
   width: 100%;
   background-color: #050819;
   color: #ffffff;
-  padding: 120px 48px 128px;
+  padding: 96px 48px 104px;
   overflow: hidden;
   z-index: 10;
 }
@@ -17,16 +17,16 @@
   position: absolute;
   top: -120px;
   right: -80px;
-  width: 560px;
-  height: 560px;
+  width: 520px;
+  height: 520px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(53, 69, 245, 0.18) 0%,
-    rgba(53, 69, 245, 0.05) 48%,
+    rgba(53, 69, 245, 0.16) 0%,
+    rgba(53, 69, 245, 0.04) 48%,
     rgba(5, 8, 25, 0) 74%
   );
-  filter: blur(56px);
+  filter: blur(52px);
   pointer-events: none;
   z-index: 0;
 }
@@ -47,23 +47,23 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 32px;
-  margin-bottom: 56px;
+  margin-bottom: 42px;
 }
 
 .eyebrow {
   display: inline-block;
   font-family: var(--font-urbanist), sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #5773ff;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .heading {
   font-family: var(--font-urbanist), var(--font-inter), sans-serif;
-  font-size: clamp(2.65rem, 5.2vw, 4.5rem);
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
   font-weight: 500;
   line-height: 1.04;
   letter-spacing: -0.03em;
@@ -78,341 +78,252 @@
   color: #5773ff;
 }
 
-.headerRight {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-  max-width: 390px;
-}
-
 .headerDescription {
+  max-width: 360px;
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 400;
-  line-height: 1.58;
-  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.56;
+  color: rgba(255, 255, 255, 0.7);
   margin: 0;
-}
-
-.allWorkLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background-color: rgba(255, 255, 255, 0.04);
-  font-family: var(--font-inter), sans-serif;
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: #ffffff;
-  text-decoration: none;
-  transition: background-color 0.28s ease, border-color 0.28s ease, transform 0.28s ease;
-}
-
-.allWorkLink:hover {
-  opacity: 1;
-  background-color: #3545f5;
-  border-color: #3545f5;
-  transform: translateY(-1px);
-}
-
-.linkArrow {
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.allWorkLink:hover .linkArrow,
-.cardInlineLink:hover .linkArrow {
-  transform: translate(2px, -2px);
+  padding-bottom: 6px;
 }
 
 /* ==========================================================================
-   FEATURED CASE STUDY CARD
+   COMPACT 12-COLUMN MULTI-DISCIPLINE BENTO GRID
    ========================================================================== */
-.featuredCard {
+.bentoGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  background-color: #0b1024;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 26px;
-  overflow: hidden;
-  margin-bottom: 24px;
-  transition: border-color 0.35s ease;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 316px 288px;
+  gap: 16px;
 }
 
-.featuredCard:hover {
-  border-color: rgba(87, 115, 255, 0.35);
-}
-
-.featuredMedia {
+.bentoTile {
   position: relative;
-  min-height: 410px;
+  border-radius: 22px;
   overflow: hidden;
-  background-color: #070b1a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #0b1024;
+  transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.cardImage {
+.bentoTile:hover {
+  border-color: rgba(87, 115, 255, 0.48);
+  transform: translateY(-3px);
+}
+
+.tileWide {
+  grid-column: span 6;
+}
+
+.tileCompact {
+  grid-column: span 4;
+}
+
+.bentoLink {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 20px 22px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.bentoLink:hover {
+  opacity: 1;
+}
+
+.bentoLink:focus-visible {
+  outline: 2px solid #5773ff;
+  outline-offset: -2px;
+  border-radius: 22px;
+}
+
+.bentoImage {
   object-fit: cover;
   object-position: center;
-  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.featuredCard:hover .cardImage,
-.secondaryCard:hover .cardImage {
-  transform: scale(1.04);
+.bentoTile:hover .bentoImage {
+  transform: scale(1.06);
 }
 
-.mediaScrim {
+.bentoScrim {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(5, 8, 25, 0.06) 0%,
-    rgba(5, 8, 25, 0.22) 70%,
-    rgba(5, 8, 25, 0.45) 100%
+    rgba(5, 8, 25, 0.22) 0%,
+    rgba(5, 8, 25, 0.42) 45%,
+    rgba(5, 8, 25, 0.92) 100%
   );
   pointer-events: none;
 }
 
-.featuredBody {
-  padding: 40px 38px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 28px;
-}
-
-.metaTopRow {
+/* Top Meta & Corner Arrow */
+.bentoTopRow {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.categoryLabel {
-  display: inline-block;
+.disciplinePill {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #7c92ff;
-  margin-bottom: 10px;
-}
-
-.metaTopRow .categoryLabel {
-  margin-bottom: 0;
-}
-
-.yearBadge {
-  font-family: var(--font-inter), sans-serif;
-  font-size: 0.76rem;
-  font-weight: 600;
-  padding: 4px 11px;
+  padding: 5px 11px;
   border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.featuredTitle {
-  font-family: var(--font-urbanist), sans-serif;
-  font-size: clamp(1.75rem, 2.5vw, 2.3rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  background-color: rgba(5, 8, 25, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #ffffff;
-  margin: 0 0 14px;
+  white-space: nowrap;
 }
 
-.cardDescription {
+.topRightGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.metricBadge {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.92rem;
-  font-weight: 400;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.76);
-  margin: 0 0 22px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background-color: rgba(53, 69, 245, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  white-space: nowrap;
 }
 
-.metricBox {
+.cornerArrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 18px;
-  border-radius: 14px;
-  background-color: rgba(53, 69, 245, 0.14);
-  border: 1px solid rgba(87, 115, 255, 0.3);
-  margin-bottom: 22px;
-}
-
-.metricIcon {
-  color: #7c92ff;
+  justify-content: center;
   flex-shrink: 0;
-}
-
-.metricContent {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.metricValue {
-  font-family: var(--font-urbanist), sans-serif;
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1;
-}
-
-.metricLabel {
-  font-family: var(--font-inter), sans-serif;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.servicesTags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.serviceTag {
-  font-family: var(--font-inter), sans-serif;
-  font-size: 0.76rem;
-  font-weight: 500;
-  padding: 6px 13px;
-  border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.86);
-}
-
-.cardActions {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.primaryActionBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 22px;
-  border-radius: 9999px;
-  background-color: #ffffff;
-  color: #050819;
-  font-family: var(--font-inter), sans-serif;
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-decoration: none;
   transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
-.primaryActionBtn:hover {
-  opacity: 1;
-  background-color: #eef2ff;
-  transform: translateY(-1px);
-}
-
-.btnArrow {
+.cornerArrowIcon {
   transition: transform 0.25s ease;
 }
 
-.primaryActionBtn:hover .btnArrow {
-  transform: translate(2px, -2px);
+.bentoTile:hover .cornerArrow {
+  background-color: #3545f5;
+  border-color: #3545f5;
 }
 
-.secondaryActionLink {
-  font-family: var(--font-inter), sans-serif;
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.78);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-  padding-bottom: 2px;
-  transition: color 0.25s ease, border-color 0.25s ease;
+.bentoTile:hover .cornerArrowIcon {
+  transform: translate(1.5px, -1.5px);
 }
 
-.secondaryActionLink:hover {
-  opacity: 1;
-  color: #ffffff;
-  border-color: #ffffff;
-}
-
-/* ==========================================================================
-   SECONDARY STUDIO SHOWCASE GRID
-   ========================================================================== */
-.secondaryGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.secondaryCard {
-  display: flex;
-  flex-direction: column;
-  background-color: #0b1024;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 24px;
-  overflow: hidden;
-  transition: border-color 0.35s ease;
-}
-
-.secondaryCard:hover {
-  border-color: rgba(87, 115, 255, 0.35);
-}
-
-.secondaryMedia {
+/* Bottom Compact Text */
+.bentoBottom {
   position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background-color: #070b1a;
-}
-
-.secondaryBody {
-  flex: 1;
-  padding: 30px 30px 28px;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 4px;
 }
 
-.secondaryTitle {
+.bentoTitle {
   font-family: var(--font-urbanist), sans-serif;
-  font-size: clamp(1.38rem, 2vw, 1.7rem);
+  font-size: clamp(1.14rem, 1.5vw, 1.42rem);
   font-weight: 600;
   line-height: 1.18;
   letter-spacing: -0.02em;
   color: #ffffff;
-  margin: 0 0 12px;
+  margin: 0;
 }
 
-.cardInlineLink {
+.tileWide .bentoTitle {
+  font-size: clamp(1.28rem, 1.8vw, 1.62rem);
+}
+
+.bentoSummary {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+  max-width: 44ch;
+}
+
+/* ==========================================================================
+   BOTTOM VIEW MORE BUTTON
+   ========================================================================== */
+.footerActionRow {
+  display: flex;
+  justify-content: center;
+  margin-top: 38px;
+}
+
+.viewMoreButton {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  width: fit-content;
+  gap: 12px;
+  padding: 8px 8px 8px 24px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: #050819;
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.32);
-  padding-bottom: 3px;
-  transition: border-color 0.25s ease, color 0.25s ease;
+  transition:
+    background-color 0.28s ease,
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s ease;
 }
 
-.cardInlineLink:hover {
+.viewMoreButton:hover {
   opacity: 1;
-  color: #7c92ff;
-  border-color: #7c92ff;
+  background-color: #eef2ff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(53, 69, 245, 0.3);
+}
+
+.viewMoreCircle {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background-color: #3545f5;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewMoreArrow {
+  transition: transform 0.25s ease;
+}
+
+.viewMoreButton:hover .viewMoreArrow {
+  transform: translate(1.5px, -1.5px);
 }
 
 /* ==========================================================================
@@ -420,58 +331,75 @@
    ========================================================================== */
 @media (max-width: 1024px) {
   .section {
-    padding: 96px 28px 104px;
+    padding: 80px 28px 88px;
   }
 
   .headerRow {
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
-    margin-bottom: 42px;
+    gap: 16px;
+    margin-bottom: 34px;
   }
 
-  .headerRight {
-    max-width: 520px;
+  .headerDescription {
+    max-width: 480px;
+    padding-bottom: 0;
   }
 
-  .featuredCard {
-    grid-template-columns: 1fr;
+  .bentoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 288px 264px 264px;
+    gap: 14px;
   }
 
-  .featuredMedia {
-    min-height: 300px;
-    aspect-ratio: 16 / 10;
+  .tileWide:first-child {
+    grid-column: 1 / 3;
   }
 
-  .featuredBody {
-    padding: 32px 28px;
+  .tileWide,
+  .tileCompact {
+    grid-column: span 1;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .section {
-    padding: 76px 18px 84px;
+    padding: 64px 16px 72px;
   }
 
-  .secondaryGrid {
+  .bentoGrid {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 14px;
   }
 
-  .featuredBody {
-    padding: 26px 22px;
+  .tileWide:first-child,
+  .tileWide,
+  .tileCompact {
+    grid-column: 1 / 2;
+    aspect-ratio: 4 / 3;
+    min-height: 268px;
   }
 
-  .secondaryBody {
-    padding: 24px 22px;
+  .metricBadge {
+    font-size: 0.66rem;
+    padding: 4px 9px;
+  }
+
+  .viewMoreButton {
+    width: 100%;
+    justify-content: space-between;
+    padding: 8px 8px 8px 22px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cardImage,
-  .allWorkLink,
-  .linkArrow,
-  .primaryActionBtn,
-  .btnArrow {
+  .bentoTile,
+  .bentoImage,
+  .cornerArrow,
+  .cornerArrowIcon,
+  .viewMoreButton,
+  .viewMoreArrow {
     transition: none;
   }
 }

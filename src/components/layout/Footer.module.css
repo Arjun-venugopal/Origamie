@@ -269,43 +269,126 @@
 
 @media (max-width: 768px) {
   .footerInner {
-    padding: 56px 24px 28px;
+    padding: 56px 20px calc(28px + env(safe-area-inset-bottom, 0px));
   }
 
   .footerTopGrid {
-    grid-template-columns: 1fr 1fr;
-    gap: 36px 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
   }
 
-  .footerBrandColumn,
+  .footerBrandColumn {
+    grid-column: 1 / -1;
+    max-width: 100%;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .footerBrandWordmark {
+    font-size: 2rem;
+  }
+
+  .footerTagline {
+    margin-top: 16px;
+    margin-bottom: 22px;
+    max-width: 420px;
+    font-size: 0.94rem;
+  }
+
+  .footerSocialPills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .footerSocialPill {
+    justify-content: space-between;
+    padding: 11px 16px;
+    min-height: 44px;
+    font-size: 0.85rem;
+  }
+
+  .footerColumnHeading {
+    margin-bottom: 14px;
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.56);
+  }
+
+  .footerLinkList {
+    gap: 10px;
+  }
+
+  .footerNavLink {
+    padding: 3px 0;
+    font-size: 0.92rem;
+  }
+
   .footerColumn:last-child {
+    grid-column: 1 / -1;
+    background-color: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 22px 20px;
+  }
+
+  .footerContactGroups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 18px;
+    width: 100%;
+  }
+
+  .footerContactGroup:first-child {
     grid-column: 1 / -1;
   }
 
+  .footerContactLink {
+    padding: 2px 0;
+    font-size: 0.9rem;
+  }
+
   .footerBottomRow {
-    margin-top: 48px;
+    margin-top: 36px;
     padding-top: 22px;
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
   }
+
+  .footerBottomLinks {
+    gap: 18px;
+  }
 }
 
 @media (max-width: 540px) {
   .footerInner {
-    padding: 48px 18px 24px;
+    padding: 48px 18px calc(26px + env(safe-area-inset-bottom, 0px));
   }
 
   .footerTopGrid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
   }
 
-  .footerColumn:last-child {
+  .footerContactGroups {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .footerContactGroup:first-child {
     grid-column: auto;
+  }
+}
+
+@media (max-width: 359px) {
+  .footerTopGrid,
+  .footerSocialPills {
+    grid-template-columns: 1fr;
   }
 
   .footerBottomLinks {
-    gap: 18px;
+    gap: 14px;
   }
 }

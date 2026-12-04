@@ -3,14 +3,52 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, TrendingUp } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import { FEATURED_HOMEPAGE_WORK } from '@/data/works';
 import { EASE_OUT_EXPO } from '@/lib/motion';
+import type { FeaturedWorkItem } from '@/types';
 import styles from './FeaturedWorkSection.module.css';
 
+function BentoCardInner({ item }: { item: FeaturedWorkItem }) {
+  return (
+    <>
+      <Image
+        src={item.image}
+        alt={item.imageAlt}
+        fill
+        sizes={
+          item.span === 'wide'
+            ? '(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 620px'
+            : '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 410px'
+        }
+        className={styles.bentoImage}
+      />
+      <div className={styles.bentoScrim} aria-hidden="true" />
+
+      <div className={styles.bentoTopRow}>
+        <span className={styles.disciplinePill}>{item.disciplineTag}</span>
+
+        <div className={styles.topRightGroup}>
+          {item.verifiedMetric && (
+            <span className={styles.metricBadge}>{item.verifiedMetric}</span>
+          )}
+          <span className={styles.cornerArrow} aria-hidden="true">
+            <ArrowUpRight size={15} strokeWidth={2} className={styles.cornerArrowIcon} />
+          </span>
+        </div>
+      </div>
+
+      <div className={styles.bentoBottom}>
+        <h3 className={styles.bentoTitle}>{item.title}</h3>
+        <p className={styles.bentoSummary}>{item.summary}</p>
+      </div>
+    </>
+  );
+}
+
 export default function FeaturedWorkSection() {
-  const [featuredItem, ...secondaryItems] = FEATURED_HOMEPAGE_WORK;
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <section id="work" className={styles.section} aria-labelledby="selected-work-heading">
@@ -19,144 +57,82 @@ export default function FeaturedWorkSection() {
       <div className={styles.container}>
         <motion.div
           className={styles.headerRow}
-          initial={{ opacity: 0, y: 24 }}
+          initial={prefersReducedMotion ? undefined : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
+          transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
         >
           <div>
             <span className={styles.eyebrow}>SELECTED WORK</span>
             <h2 id="selected-work-heading" className={styles.heading}>
-              Work crafted for <span className={styles.headingSerif}>growth.</span>
+              Selected <span className={styles.headingSerif}>work</span>
             </h2>
           </div>
 
-          <div className={styles.headerRight}>
-            <p className={styles.headerDescription}>
-              Real client platforms and studio craft combining sharp visual identity with
-              conversion-focused digital engineering.
-            </p>
-            <Link href="/works" className={styles.allWorkLink}>
-              <span>Explore All Work</span>
-              <ArrowUpRight size={16} strokeWidth={2} className={styles.linkArrow} aria-hidden="true" />
-            </Link>
-          </div>
+          <p className={styles.headerDescription}>
+            A compact look across branding, UI/UX, web development, commercial video and digital
+            growth campaigns.
+          </p>
         </motion.div>
 
-        {/* Primary Verified Live Case Study */}
-        {featuredItem && (
-          <motion.article
-            className={styles.featuredCard}
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-70px' }}
-            transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
-          >
-            <div className={styles.featuredMedia}>
-              <Image
-                src={featuredItem.image}
-                alt={featuredItem.imageAlt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 660px"
-                className={styles.cardImage}
-              />
-              <div className={styles.mediaScrim} />
-            </div>
+        {/* Compact Multi-Discipline Bento Grid */}
+        <div className={styles.bentoGrid}>
+          {FEATURED_HOMEPAGE_WORK.map((item, index) => {
+            const tileClass = `${styles.bentoTile} ${
+              item.span === 'wide' ? styles.tileWide : styles.tileCompact
+            }`;
 
-            <div className={styles.featuredBody}>
-              <div>
-                <div className={styles.metaTopRow}>
-                  <span className={styles.categoryLabel}>{featuredItem.category}</span>
-                  {featuredItem.year && (
-                    <span className={styles.yearBadge}>{featuredItem.year}</span>
-                  )}
-                </div>
-
-                <h3 className={styles.featuredTitle}>{featuredItem.title}</h3>
-                <p className={styles.cardDescription}>{featuredItem.description}</p>
-
-                {featuredItem.verifiedMetric && (
-                  <div className={styles.metricBox}>
-                    <TrendingUp size={18} className={styles.metricIcon} aria-hidden="true" />
-                    <div className={styles.metricContent}>
-                      <span className={styles.metricValue}>{featuredItem.verifiedMetric.value}</span>
-                      <span className={styles.metricLabel}>{featuredItem.verifiedMetric.label}</span>
-                    </div>
-                  </div>
+            return (
+              <motion.div
+                key={item.id}
+                className={tileClass}
+                initial={prefersReducedMotion ? undefined : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{
+                  duration: 0.65,
+                  delay: 0.05 + index * 0.06,
+                  ease: EASE_OUT_EXPO,
+                }}
+              >
+                {item.isExternal ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.bentoLink}
+                    aria-label={`${item.title} (${item.disciplineTag}) — open live project`}
+                  >
+                    <BentoCardInner item={item} />
+                  </a>
+                ) : (
+                  <Link
+                    href={item.href}
+                    className={styles.bentoLink}
+                    aria-label={`${item.title} (${item.disciplineTag}) — view work`}
+                  >
+                    <BentoCardInner item={item} />
+                  </Link>
                 )}
-
-                <div className={styles.servicesTags}>
-                  {featuredItem.services.map((service) => (
-                    <span key={service} className={styles.serviceTag}>
-                      {service}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className={styles.cardActions}>
-                <a
-                  href={featuredItem.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.primaryActionBtn}
-                >
-                  <span>{featuredItem.ctaLabel}</span>
-                  <ArrowUpRight size={16} strokeWidth={2} className={styles.btnArrow} aria-hidden="true" />
-                </a>
-                <Link href="/works" className={styles.secondaryActionLink}>
-                  View Portfolio
-                </Link>
-              </div>
-            </div>
-          </motion.article>
-        )}
-
-        {/* Secondary Completed Studio Showcases */}
-        <div className={styles.secondaryGrid}>
-          {secondaryItems.map((project, index) => (
-            <motion.article
-              key={project.id}
-              className={styles.secondaryCard}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.7, delay: 0.08 + index * 0.1, ease: EASE_OUT_EXPO }}
-            >
-              <div className={styles.secondaryMedia}>
-                <Image
-                  src={project.image}
-                  alt={project.imageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 600px"
-                  className={styles.cardImage}
-                />
-                <div className={styles.mediaScrim} />
-              </div>
-
-              <div className={styles.secondaryBody}>
-                <div>
-                  <span className={styles.categoryLabel}>{project.category}</span>
-                  <h3 className={styles.secondaryTitle}>{project.title}</h3>
-                  <p className={styles.cardDescription}>{project.description}</p>
-
-                  <div className={styles.servicesTags}>
-                    {project.services.map((service) => (
-                      <span key={service} className={styles.serviceTag}>
-                        {service}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <Link href={project.href} className={styles.cardInlineLink}>
-                  <span>{project.ctaLabel}</span>
-                  <ArrowUpRight size={15} strokeWidth={2} className={styles.linkArrow} aria-hidden="true" />
-                </Link>
-              </div>
-            </motion.article>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
+
+        <motion.div
+          className={styles.footerActionRow}
+          initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.6, delay: 0.15, ease: EASE_OUT_EXPO }}
+        >
+          <Link href="/works" className={styles.viewMoreButton}>
+            <span>View More</span>
+            <span className={styles.viewMoreCircle} aria-hidden="true">
+              <ArrowUpRight size={15} strokeWidth={2} className={styles.viewMoreArrow} />
+            </span>
+          </Link>
+        </motion.div>
       </div>
     </section>
   );
