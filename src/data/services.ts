@@ -131,7 +131,7 @@ export const CAPABILITY_DISCIPLINES: ServiceDiscipline[] = [
     image: '/images/services/branding-mockup.jpg',
     imageAlt: 'Origamie luxury textured cardstock hangtag branding mockup on navy fabric',
     href: '/services',
-    theme: 'royal-blue',
+    theme: 'dark-blue',
     isLight: false,
   },
   {
@@ -149,7 +149,7 @@ export const CAPABILITY_DISCIPLINES: ServiceDiscipline[] = [
     image: '/images/services/marketing-mockup.jpg',
     imageAlt: 'Origamie smartphone social media campaign mockup on midnight blue pedestal',
     href: '/services',
-    theme: 'dark-navy',
+    theme: 'electric-blue',
     isLight: false,
   },
   {
@@ -167,7 +167,7 @@ export const CAPABILITY_DISCIPLINES: ServiceDiscipline[] = [
     image: '/images/services/web-mockup.jpg',
     imageAlt: 'Origamie luxury dark-mode editorial website displayed on a modern laptop',
     href: '/services',
-    theme: 'lavender',
+    theme: 'blue',
     isLight: true,
   },
   {
@@ -185,7 +185,7 @@ export const CAPABILITY_DISCIPLINES: ServiceDiscipline[] = [
     image: '/images/services/video-mockup.jpg',
     imageAlt: 'Cinema camera rig filming a luxury bottle inside a moody blue production studio',
     href: '/services',
-    theme: 'periwinkle',
+    theme: 'light-blue',
     isLight: true,
   },
 ];

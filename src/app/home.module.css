@@ -1,0 +1,62 @@
+.workFaqWrapper {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #f9faff 54%, #f8faff 84%, #ffffff 100%);
+  overflow: clip;
+}
+
+.sharedBlueSpread {
+  position: absolute;
+  top: 47%;
+  right: -220px;
+  transform: translateY(-50%);
+  width: 1060px;
+  height: 1060px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(41, 57, 245, 0.56) 0%,
+    rgba(53, 69, 245, 0.34) 28%,
+    rgba(87, 115, 255, 0.14) 52%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  filter: blur(96px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sharedBlueSpreadWide {
+  position: absolute;
+  top: 50%;
+  right: 4%;
+  transform: translateY(-50%);
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(87, 115, 255, 0.24) 0%,
+    rgba(87, 115, 255, 0.08) 45%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  filter: blur(112px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 768px) {
+  .sharedBlueSpread {
+    width: 680px;
+    height: 680px;
+    right: -180px;
+    top: 48%;
+    filter: blur(76px);
+  }
+
+  .sharedBlueSpreadWide {
+    width: 440px;
+    height: 440px;
+    right: -60px;
+    filter: blur(84px);
+  }
+}

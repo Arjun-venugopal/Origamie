@@ -33,7 +33,7 @@ export const SOCIAL_LINKS: FooterLink[] = [
 ];
 
 export const HEADER_SOCIAL_LINKS: FooterLink[] = [
-  { label: 'Instagram ↗', href: 'https://www.instagram.com/origamie.in/', external: true },
+  { label: 'Instagram ↗', href: 'https://www.instagram.com/origamie_in/', external: true },
   { label: 'Facebook ↗', href: 'https://www.facebook.com/origamie.in/', external: true },
   { label: 'WhatsApp ↗', href: COMPANY_INFO.whatsappUrl, external: true },
 ];

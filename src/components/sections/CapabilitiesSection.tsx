@@ -11,10 +11,10 @@ import type { DisciplineTheme } from '@/types';
 import styles from './CapabilitiesSection.module.css';
 
 const THEME_CLASS_MAP: Record<DisciplineTheme, string> = {
-  'royal-blue': styles.themeRoyalBlue,
-  'dark-navy': styles.themeDarkNavy,
-  lavender: styles.themeLavender,
-  periwinkle: styles.themePeriwinkle,
+  'dark-blue': styles.themeDarkBlue,
+  'electric-blue': styles.themeElectricBlue,
+  blue: styles.themeBlue,
+  'light-blue': styles.themeLightBlue,
 };
 
 interface CapabilitiesSectionProps {

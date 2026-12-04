@@ -37,12 +37,12 @@
   box-shadow: 0 24px 56px -18px rgba(8, 9, 27, 0.16);
 }
 
-.sectionLight .themeLavender {
-  border-color: rgba(8, 9, 27, 0.09);
+.sectionLight .themeBlue {
+  border-color: rgba(41, 57, 245, 0.22);
 }
 
-.sectionLight .themePeriwinkle {
-  border-color: rgba(41, 57, 245, 0.14);
+.sectionLight .themeLightBlue {
+  border-color: rgba(41, 57, 245, 0.18);
 }
 
 .container {
@@ -134,29 +134,29 @@
   outline-offset: 3px;
 }
 
-/* Card Palette Themes */
-.themeRoyalBlue {
-  background: linear-gradient(145deg, #252994 0%, #1d217c 100%);
+/* Card Palette Themes: Dark Blue -> Electric Blue -> Blue -> Light Blue */
+.themeDarkBlue {
+  background: linear-gradient(155deg, #0d1754 0%, #060b2c 100%);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.themeDarkNavy {
-  background: linear-gradient(160deg, #0a0d26 0%, #050716 100%);
+.themeElectricBlue {
+  background: linear-gradient(155deg, #3545f5 0%, #1e2cd8 100%);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
-.themeLavender {
-  background: linear-gradient(160deg, #f2f4ff 0%, #e7eafc 100%);
-  color: #0b1026;
+.themeBlue {
+  background: linear-gradient(155deg, #7b99ff 0%, #6385fa 100%);
+  color: #070b22;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.themeLightBlue {
+  background: linear-gradient(155deg, #dce6ff 0%, #c6d6ff 100%);
+  color: #070b22;
   border: 1px solid rgba(255, 255, 255, 0.45);
-}
-
-.themePeriwinkle {
-  background: linear-gradient(160deg, #b6bffe 0%, #9faaf9 100%);
-  color: #0b1026;
-  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 /* ==========================================================================

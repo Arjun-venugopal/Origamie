@@ -41,7 +41,7 @@ export interface SpecialistService {
   href: string;
 }
 
-export type DisciplineTheme = 'royal-blue' | 'dark-navy' | 'lavender' | 'periwinkle';
+export type DisciplineTheme = 'dark-blue' | 'electric-blue' | 'blue' | 'light-blue';
 
 export interface ServiceDiscipline {
   id: string;

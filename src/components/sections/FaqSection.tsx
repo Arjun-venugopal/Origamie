@@ -11,7 +11,11 @@ const FAQ_WHATSAPP_URL = COMPANY_INFO.buildWhatsAppUrl(
   'Hi Origamie! I have a question about your services.'
 );
 
-export default function FaqSection() {
+interface FaqSectionProps {
+  transparentSurface?: boolean;
+}
+
+export default function FaqSection({ transparentSurface = false }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleFaq = (index: number) => {
@@ -19,7 +23,11 @@ export default function FaqSection() {
   };
 
   return (
-    <section id="faq" className={styles.faqSection}>
+    <section
+      id="faq"
+      className={`${styles.faqSection} ${transparentSurface ? styles.faqSectionTransparent : ''}`}
+    >
+      {!transparentSurface && <div className={styles.topRightAmbientGlow} aria-hidden="true" />}
       <div className={styles.faqContainer}>
         <div className={styles.faqLeft}>
           <div className={styles.faqPreTitle}>Frequently Asked Questions</div>

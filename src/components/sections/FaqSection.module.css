@@ -1,15 +1,41 @@
 /* ========== FAQ SECTION - COLOR & TYPOGRAPHY THEME ========== */
 .faqSection {
-  padding: 140px 0;
-  background: #F8FAFF; /* Very soft, premium brand-tinted background */
+  padding: 132px 0 140px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8faff 26%, #f8faff 86%, #ffffff 100%);
   position: relative;
   display: flex;
   flex-direction: column;
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 700px;
+  overflow: clip;
+  z-index: 2;
+}
+
+.faqSectionTransparent {
+  background: transparent;
+  overflow: visible;
+}
+
+.topRightAmbientGlow {
+  position: absolute;
+  top: -340px;
+  right: -140px;
+  width: 680px;
+  height: 680px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(41, 57, 245, 0.36) 0%,
+    rgba(41, 57, 245, 0.22) 24%,
+    rgba(53, 69, 245, 0.09) 46%,
+    rgba(53, 69, 245, 0.02) 62%,
+    rgba(255, 255, 255, 0) 74%
+  );
+  pointer-events: none;
+  z-index: 0;
 }
 
 .faqContainer {
+  position: relative;
+  z-index: 1;
   display: flex;
   max-width: 1200px;
   width: 100%;
@@ -211,6 +237,12 @@
 @media (max-width: 768px) {
   .faqSection {
     padding: 100px 0;
+  }
+  .topRightAmbientGlow {
+    width: 420px;
+    height: 420px;
+    top: -210px;
+    right: -110px;
   }
   .faqContainer {
     padding: 0 24px;

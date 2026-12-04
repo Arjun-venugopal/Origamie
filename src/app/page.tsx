@@ -8,6 +8,7 @@ import {
   FeaturedWorkSection,
   FaqSection,
 } from '@/components/sections';
+import styles from './home.module.css';
 
 export const metadata: Metadata = {
   title: 'Origamie | Creative Studio — Websites & Brands Engineered to Convert',
@@ -23,8 +24,12 @@ export default function HomePage() {
       <WhyOrigamieSection />
       <CapabilitiesSection />
       <ProcessTimelineSection />
-      <FeaturedWorkSection />
-      <FaqSection />
+      <div className={styles.workFaqWrapper}>
+        <div className={styles.sharedBlueSpread} aria-hidden="true" />
+        <div className={styles.sharedBlueSpreadWide} aria-hidden="true" />
+        <FeaturedWorkSection transparentSurface />
+        <FaqSection transparentSurface />
+      </div>
     </main>
   );
 }

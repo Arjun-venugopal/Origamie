@@ -47,12 +47,22 @@ function BentoCardInner({ item }: { item: FeaturedWorkItem }) {
   );
 }
 
-export default function FeaturedWorkSection() {
+interface FeaturedWorkSectionProps {
+  transparentSurface?: boolean;
+}
+
+export default function FeaturedWorkSection({
+  transparentSurface = false,
+}: FeaturedWorkSectionProps) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="work" className={styles.section} aria-labelledby="selected-work-heading">
-      <div className={styles.ambientGlow} aria-hidden="true" />
+    <section
+      id="work"
+      className={`${styles.section} ${transparentSurface ? styles.sectionTransparent : ''}`}
+      aria-labelledby="selected-work-heading"
+    >
+      {!transparentSurface && <div className={styles.ambientGlow} aria-hidden="true" />}
 
       <div className={styles.container}>
         <motion.div
