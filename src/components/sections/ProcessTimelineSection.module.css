@@ -1,0 +1,262 @@
+/* ==========================================================================
+   ORIGAMIE — "HOW WE WORK" EDITORIAL TIMELINE SECTION
+   Pure White (#FFFFFF) • Deep Navy (#08091B) • Origamie Blue (#2939F5)
+   ========================================================================== */
+
+.processSection {
+  position: relative;
+  width: 100%;
+  background-color: #ffffff;
+  color: #08091b;
+  padding: 132px 48px 140px;
+  overflow: hidden;
+}
+
+/* Subtle top-left electric-blue radial glow */
+.ambientBlueGlow {
+  position: absolute;
+  top: -140px;
+  left: -130px;
+  width: 540px;
+  height: 540px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(41, 57, 245, 0.82) 0%,
+    rgba(41, 57, 245, 0.38) 38%,
+    rgba(41, 57, 245, 0.08) 62%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  filter: blur(56px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ==========================================================================
+   HEADER ROW
+   ========================================================================== */
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 48px;
+  margin-bottom: 58px;
+}
+
+.heading {
+  font-family: var(--font-inter), var(--font-outfit), sans-serif;
+  font-size: clamp(3.5rem, 7.6vw, 6.4rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.048em;
+  color: #08091b;
+  margin: 0;
+}
+
+.subtitle {
+  font-family: var(--font-inter), var(--font-urbanist), sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: rgba(8, 9, 27, 0.72);
+  max-width: 420px;
+  margin: 0;
+  padding-bottom: 10px;
+}
+
+/* ==========================================================================
+   SINGLE HORIZONTAL DIVIDER
+   ========================================================================== */
+.timelineDivider {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(8, 9, 27, 0.24);
+  transform-origin: left center;
+  margin-bottom: 34px;
+}
+
+/* ==========================================================================
+   FIVE-STEP HORIZONTAL TIMELINE GRID
+   ========================================================================== */
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 36px;
+  align-items: start;
+}
+
+.stepItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.stepMarkerRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.stepPlusIcon {
+  color: rgba(8, 9, 27, 0.78);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
+  flex-shrink: 0;
+}
+
+.stepItem:hover .stepPlusIcon {
+  transform: rotate(90deg);
+  color: #2939f5;
+}
+
+.stepNumber {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(8, 9, 27, 0.56);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepTitle {
+  font-family: var(--font-inter), var(--font-outfit), sans-serif;
+  font-size: clamp(1.75rem, 2.35vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #1622a6;
+  margin: 0 0 14px;
+  transition: color 0.25s ease;
+}
+
+.stepItem:hover .stepTitle {
+  color: #2939f5;
+}
+
+.stepDescription {
+  font-family: var(--font-inter), var(--font-urbanist), sans-serif;
+  font-size: clamp(0.95rem, 1.05vw, 1.06rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(8, 9, 27, 0.8);
+  margin: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .processSection {
+    padding: 112px 32px 120px;
+  }
+
+  .stepsGrid {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 960px) {
+  .processSection {
+    padding: 96px 24px 104px;
+  }
+
+  .ambientBlueGlow {
+    width: 400px;
+    height: 400px;
+    top: -120px;
+    left: -120px;
+  }
+
+  .headerRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 44px;
+  }
+
+  .subtitle {
+    padding-bottom: 0;
+  }
+
+  .timelineDivider {
+    margin-bottom: 36px;
+  }
+
+  /* Clean Vertical Timeline on Tablet & Mobile */
+  .stepsGrid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    border-left: 1px solid rgba(8, 9, 27, 0.16);
+    padding-left: 28px;
+    margin-left: 9px;
+  }
+
+  .stepItem::before {
+    content: '';
+    position: absolute;
+    left: -32px;
+    top: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #2939f5;
+  }
+
+  .stepTitle {
+    font-size: 1.85rem;
+    margin-bottom: 10px;
+  }
+
+  .stepDescription {
+    font-size: 1.02rem;
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 540px) {
+  .processSection {
+    padding: 76px 18px 88px;
+  }
+
+  .ambientBlueGlow {
+    width: 320px;
+    height: 320px;
+    top: -100px;
+    left: -100px;
+    filter: blur(48px);
+  }
+
+  .heading {
+    font-size: clamp(3rem, 15vw, 4rem);
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+  }
+
+  .stepsGrid {
+    padding-left: 22px;
+    gap: 28px;
+  }
+
+  .stepItem::before {
+    left: -26px;
+  }
+
+  .stepTitle {
+    font-size: 1.65rem;
+  }
+
+  .stepDescription {
+    font-size: 0.96rem;
+  }
+}

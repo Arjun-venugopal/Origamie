@@ -1,24 +1,29 @@
-'use client';
+import type { Metadata } from 'next';
+import PageHero from '@/components/shared/PageHero';
+import { WorksShowcaseSection } from '@/components/sections';
 
-import styles from './works.module.css';
-import Navbar from '@/components/layout/Navbar';
-import GridFooter from '@/components/layout/GridFooter';
-import SmoothScroll from '@/components/layout/SmoothScroll';
-
-import WorksHero from '@/components/works/WorksHero';
-import WorksGrid from '@/components/works/WorksGrid';
+export const metadata: Metadata = {
+  title: 'Works',
+  description:
+    'Explore Origamie case studies and digital products across healthcare, web applications, e-commerce, and brand identity.',
+  openGraph: {
+    title: 'Selected Works | Origamie',
+    description:
+      'Explore a curated selection of our finest digital experiences combining aesthetics with conversion engineering.',
+    url: '/works',
+  },
+};
 
 export default function WorksPage() {
   return (
-    <>
-      <SmoothScroll>
-        <main className={styles.main}>
-          <Navbar />
-          <WorksHero />
-          <WorksGrid />
-          <GridFooter />
-        </main>
-      </SmoothScroll>
-    </>
+    <main className="pageMainDark">
+      <PageHero
+        breadcrumbLabel="Works"
+        titlePrefix="Projects that "
+        titleHighlight="#perform."
+        subtitle="Explore a curated selection of our finest digital experiences. We combine immersive aesthetics with bulletproof engineering."
+      />
+      <WorksShowcaseSection />
+    </main>
   );
 }

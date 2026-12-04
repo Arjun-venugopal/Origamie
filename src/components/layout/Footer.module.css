@@ -1,0 +1,311 @@
+/* ==========================================================================
+   ORIGAMIE — CLEAN 4-COLUMN EDITORIAL FOOTER
+   ========================================================================== */
+
+.footerWrapper {
+  position: relative;
+  width: 100%;
+  z-index: 20;
+}
+
+.gridFooter {
+  position: relative;
+  width: 100%;
+  background-color: #040717;
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.footerInner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 84px 48px 36px;
+}
+
+.footerTopGrid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr 0.85fr 1.05fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Column 1: Origamie Brand, Tagline & Social Pills */
+.footerBrandColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footerBrandLogoLink {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #ffffff;
+  width: fit-content;
+}
+
+.footerBrandLogoLink:hover {
+  opacity: 1;
+}
+
+.footerBrandTextStack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.footerBrandWordmark {
+  font-family: var(--font-urbanist), sans-serif;
+  font-size: 2.15rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.94;
+  color: #ffffff;
+}
+
+.footerBrandAccent {
+  color: #5773ff;
+  margin-right: -0.025em;
+}
+
+.footerBrandTag {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 4px;
+}
+
+.footerTagline {
+  margin-top: 22px;
+  margin-bottom: 26px;
+  max-width: 280px;
+  font-family: var(--font-inter), var(--font-urbanist), sans-serif;
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.footerSocialPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 270px;
+}
+
+.footerSocialPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 17px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.015);
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.footerSocialPill:hover {
+  border-color: rgba(87, 115, 255, 0.6);
+  background: rgba(87, 115, 255, 0.12);
+  color: #ffffff;
+  opacity: 1;
+}
+
+.footerPillArrow {
+  opacity: 0.6;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.footerSocialPill:hover .footerPillArrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+/* Columns 2, 3, 4 */
+.footerColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footerColumnHeading {
+  font-family: var(--font-urbanist), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.footerLinkList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+}
+
+.footerNavLink {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  display: inline-block;
+  transition: color 0.2s ease;
+}
+
+.footerNavLink:hover {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* Column 4: Studio Contact Info */
+.footerContactGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.footerContactGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footerContactHeading {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.footerContactLine,
+.footerContactLink {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  width: fit-content;
+  transition: color 0.2s ease;
+}
+
+.footerContactLink:hover {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* Bottom Copyright Row */
+.footerBottomRow {
+  margin-top: 64px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footerCopyright {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.footerBottomLinks {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footerBottomLink {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footerBottomLink:hover {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .footerInner {
+    padding: 68px 32px 32px;
+  }
+
+  .footerTopGrid {
+    grid-template-columns: 1.1fr 1fr 1fr;
+    gap: 40px 32px;
+  }
+
+  .footerBrandColumn {
+    grid-column: 1 / -1;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footerInner {
+    padding: 56px 24px 28px;
+  }
+
+  .footerTopGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 24px;
+  }
+
+  .footerBrandColumn,
+  .footerColumn:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footerBottomRow {
+    margin-top: 48px;
+    padding-top: 22px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 540px) {
+  .footerInner {
+    padding: 48px 18px 24px;
+  }
+
+  .footerTopGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .footerColumn:last-child {
+    grid-column: auto;
+  }
+
+  .footerBottomLinks {
+    gap: 18px;
+  }
+}

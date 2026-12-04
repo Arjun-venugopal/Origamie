@@ -1,0 +1,299 @@
+/* ==========================================================================
+   ORIGAMIE — GLOBAL PREMIUM CTA SECTION (ABOVE FOOTER)
+   White-to-Lavender to Electric Blue (#3545F5) & Deep Royal Blue (#2029A8)
+   ========================================================================== */
+
+.ctaSection {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  z-index: 20;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f6f7ff 18%,
+    #d2d8ff 40%,
+    #7e8aff 62%,
+    #3545f5 84%,
+    #2029a8 100%
+  );
+}
+
+/* Subtle Atmospheric Radial Glow */
+.ambientGlow {
+  position: absolute;
+  bottom: -22%;
+  right: 8%;
+  width: 65vw;
+  height: 65vw;
+  max-width: 820px;
+  max-height: 820px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(53, 69, 245, 0.55) 0%,
+    rgba(32, 41, 168, 0.28) 45%,
+    rgba(32, 41, 168, 0) 72%
+  );
+  filter: blur(72px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Vertical Translucent Divider at ~60% width */
+.verticalGridLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 60%;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 9, 27, 0.04) 0%,
+    rgba(8, 9, 27, 0.08) 42%,
+    rgba(255, 255, 255, 0.22) 72%,
+    rgba(255, 255, 255, 0.26) 100%
+  );
+  transform-origin: top center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Upper Editorial Heading Container */
+.upperContainer {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 152px 48px 84px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  line-height: 0.98;
+}
+
+.headingSans {
+  font-family: var(--font-inter), var(--font-urbanist), sans-serif;
+  font-size: clamp(2.5rem, 6.75vw, 6.6rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  color: #08091b;
+  line-height: 1;
+}
+
+.headingSerif {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.65rem, 7vw, 6.85rem);
+  letter-spacing: -0.025em;
+  color: #2029a8;
+  line-height: 1.02;
+  margin-top: 2px;
+}
+
+/* Full-Width Translucent Horizontal Divider */
+.horizontalDivider {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.24);
+  transform-origin: left center;
+}
+
+/* Lower Supporting Text & Action Buttons */
+.lowerContainer {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 44px 48px 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.supportingText {
+  font-family: var(--font-inter), var(--font-urbanist), sans-serif;
+  font-size: clamp(1rem, 1.32vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 550px;
+  margin: 0;
+}
+
+.ctaButtons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Button 1: White Pill with Deep Blue Circular Arrow */
+.primaryCtaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 8px 8px 24px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: #08091b;
+  font-family: var(--font-inter), var(--font-urbanist), sans-serif;
+  font-size: 0.94rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 12px 28px rgba(8, 9, 27, 0.16);
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease;
+}
+
+.primaryCtaBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(8, 9, 27, 0.24);
+  opacity: 1;
+}
+
+.primaryCtaCircle {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  background-color: #2029a8;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.primaryCtaBtn:hover .primaryCtaCircle {
+  background-color: #3545f5;
+}
+
+.primaryCtaArrow {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.primaryCtaBtn:hover .primaryCtaArrow {
+  transform: translateX(3px);
+}
+
+/* Button 2: Transparent Outline Pill */
+.secondaryCtaBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 28px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.03);
+  color: #ffffff;
+  font-family: var(--font-inter), var(--font-urbanist), sans-serif;
+  font-size: 0.94rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.secondaryCtaBtn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .upperContainer {
+    padding: 120px 32px 68px;
+  }
+
+  .lowerContainer {
+    padding: 36px 32px 48px;
+    gap: 28px;
+  }
+
+  .supportingText {
+    max-width: 440px;
+  }
+}
+
+@media (max-width: 860px) {
+  .verticalGridLine {
+    display: none;
+  }
+
+  .upperContainer {
+    padding: 96px 24px 52px;
+  }
+
+  .lowerContainer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 24px 44px;
+    gap: 26px;
+  }
+
+  .supportingText {
+    max-width: 100%;
+  }
+
+  .ctaButtons {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .upperContainer {
+    padding: 80px 18px 42px;
+  }
+
+  .headingSans {
+    font-size: clamp(2.15rem, 10.5vw, 2.75rem);
+  }
+
+  .headingSerif {
+    font-size: clamp(2.25rem, 11vw, 2.9rem);
+  }
+
+  .lowerContainer {
+    padding: 28px 18px 40px;
+    gap: 22px;
+  }
+
+  .supportingText {
+    font-size: 0.96rem;
+  }
+
+  .ctaButtons {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .primaryCtaBtn {
+    justify-content: space-between;
+  }
+
+  .secondaryCtaBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}

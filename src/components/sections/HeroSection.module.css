@@ -1,0 +1,502 @@
+/* ==========================================================================
+   ORIGAMIE — EDITORIAL HERO SECTION
+   Deep Midnight Navy (#050819 -> #020617) • Electric-Blue Ambient Lighting
+   ========================================================================== */
+
+.heroSection {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #050819 0%, #070b22 58%, #020617 100%);
+  color: #ffffff;
+  overflow: hidden;
+  padding: 120px 48px 44px;
+}
+
+/* ==========================================================================
+   BACKDROP: TECHNICAL GRID, RADIANT ELECTRIC-BLUE LIGHTING & VIGNETTE
+   ========================================================================== */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.technicalGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(87, 115, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(87, 115, 255, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 74% 64% at 50% 48%, #000 18%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 74% 64% at 50% 48%, #000 18%, transparent 82%);
+}
+
+.electricGlow {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: min(920px, 85vw);
+  height: min(520px, 55vh);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(53, 69, 245, 0.34) 0%,
+    rgba(87, 115, 255, 0.16) 42%,
+    rgba(5, 8, 25, 0) 74%
+  );
+  filter: blur(68px);
+}
+
+.secondaryGlow {
+  position: absolute;
+  top: -18%;
+  left: 50%;
+  width: 780px;
+  height: 420px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(32, 41, 168, 0.35) 0%,
+    rgba(5, 8, 25, 0) 70%
+  );
+  filter: blur(70px);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 88% 82% at 50% 46%,
+    transparent 48%,
+    rgba(2, 4, 15, 0.72) 100%
+  );
+}
+
+/* Minimal Architectural Corner Ticks */
+.cornerFrame {
+  position: absolute;
+  inset: 104px 36px 28px;
+  max-width: 1368px;
+  margin: 0 auto;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cornerTick {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(165, 180, 252, 0.22);
+  border-style: solid;
+}
+
+.cornerTopLeft {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+
+.cornerTopRight {
+  top: 0;
+  right: 0;
+  border-width: 1px 1px 0 0;
+}
+
+.cornerBottomLeft {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 1px 1px;
+}
+
+.cornerBottomRight {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1px 1px 0;
+}
+
+/* ==========================================================================
+   MAIN CONTAINER & TOP META ROW
+   ========================================================================== */
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.topMetaRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.editorialLabelPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: rgba(8, 11, 32, 0.58);
+  border: 1px solid rgba(87, 115, 255, 0.28);
+  box-shadow: 0 4px 20px rgba(32, 41, 168, 0.16);
+  font-family: var(--font-inter), var(--font-urbanist), sans-serif;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(226, 232, 255, 0.86);
+}
+
+.pillIcon {
+  color: #7c93ff;
+  flex-shrink: 0;
+}
+
+.statusIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-inter), var(--font-urbanist), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 255, 0.56);
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+}
+
+/* ==========================================================================
+   CENTERPIECE: EYEBROW, OVERSIZED HEADLINE, DESCRIPTION & CTAs
+   ========================================================================== */
+.heroCenterpiece {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: auto 0;
+  padding: 48px 0;
+}
+
+.eyebrowPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  background: rgba(8, 11, 32, 0.65);
+  border: 1px solid rgba(87, 115, 255, 0.34);
+  box-shadow: 0 0 24px rgba(53, 69, 245, 0.14);
+  font-family: var(--font-urbanist), var(--font-inter), sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 255, 0.9);
+  margin-bottom: 28px;
+}
+
+.headline {
+  font-family: var(--font-urbanist), var(--font-inter), sans-serif;
+  font-size: clamp(2.1rem, 4.55vw, 4.65rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.042em;
+  color: #ffffff;
+  max-width: 100%;
+  margin: 0 0 28px;
+}
+
+.headlineSentence {
+  display: block;
+  white-space: nowrap;
+}
+
+.mutedEmphasis {
+  color: rgba(226, 232, 255, 0.82);
+}
+
+.serifHighlight {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #ffffff 0%, #9fb3ff 42%, #4c62ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  padding-right: 0.06em;
+}
+
+.description {
+  font-family: var(--font-inter), var(--font-urbanist), sans-serif;
+  font-size: clamp(1rem, 1.32vw, 1.24rem);
+  font-weight: 400;
+  line-height: 1.62;
+  color: rgba(226, 232, 255, 0.74);
+  max-width: 780px;
+  margin: 0 0 40px;
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   CTA BUTTONS
+   ========================================================================== */
+.ctaGroup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 32px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #3545f5 0%, #5773ff 100%);
+  color: #ffffff;
+  font-family: var(--font-urbanist), var(--font-inter), sans-serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow:
+    0 10px 30px rgba(53, 69, 245, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.25s ease;
+}
+
+.primaryBtn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 40px rgba(87, 115, 255, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  filter: brightness(1.06);
+  opacity: 1;
+}
+
+.primaryBtn:active {
+  transform: translateY(0);
+}
+
+.btnArrow {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.primaryBtn:hover .btnArrow {
+  transform: translate(3px, -3px);
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 32px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(165, 180, 252, 0.28);
+  color: #ffffff;
+  font-family: var(--font-urbanist), var(--font-inter), sans-serif;
+  font-size: 0.98rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.secondaryBtn:hover {
+  transform: translateY(-2px);
+  background: rgba(87, 115, 255, 0.12);
+  border-color: rgba(165, 180, 252, 0.65);
+  opacity: 1;
+}
+
+.secondaryBtn:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   BOTTOM DISCIPLINES STRIP
+   ========================================================================== */
+.bottomDisciplines {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+
+.bottomCaption {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 255, 0.42);
+}
+
+.disciplineList {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+}
+
+.disciplineItem {
+  font-family: var(--font-inter), var(--font-urbanist), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(226, 232, 255, 0.62);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .heroSection {
+    padding: 112px 32px 36px;
+  }
+
+  .cornerFrame {
+    inset: 96px 20px 24px;
+  }
+
+  .headline {
+    font-size: clamp(1.95rem, 4.3vw, 2.85rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    padding: 104px 20px 32px;
+  }
+
+  .technicalGrid {
+    opacity: 0.55;
+    background-size: 48px 48px;
+  }
+
+  .cornerFrame,
+  .topMetaRow {
+    display: none;
+  }
+
+  .heroCenterpiece {
+    padding: 36px 0 40px;
+  }
+
+  .eyebrowPill {
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+    margin-bottom: 22px;
+  }
+
+  .headline {
+    font-size: clamp(2.25rem, 8.6vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    margin-bottom: 22px;
+  }
+
+  .headlineSentence {
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .description {
+    font-size: 1.02rem;
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+
+  .bottomDisciplines {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .disciplineList {
+    justify-content: center;
+    gap: 12px 18px;
+  }
+}
+
+@media (max-width: 540px) {
+  .heroSection {
+    padding: 96px 16px 28px;
+  }
+
+  .technicalGrid {
+    opacity: 0.35;
+  }
+
+  .headline {
+    font-size: clamp(2.05rem, 9vw, 2.65rem);
+    line-height: 1.06;
+  }
+
+  .description {
+    font-size: 0.96rem;
+    margin-bottom: 28px;
+  }
+
+  .ctaGroup {
+    width: 100%;
+    max-width: 340px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .primaryBtn,
+  .secondaryBtn {
+    width: 100%;
+    min-height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .electricGlow,
+  .primaryBtn,
+  .secondaryBtn,
+  .btnArrow {
+    animation: none !important;
+    transition: none !important;
+  }
+}

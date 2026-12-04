@@ -1,0 +1,581 @@
+/* ==========================================================================
+   ORIGAMIE — "WHAT WE DO" EDITORIAL SERVICES SHOWCASE
+   Smooth Click Accordion • Non-Overlapping Flow • Dark (#050505) & White
+   ========================================================================== */
+
+.section {
+  position: relative;
+  width: 100%;
+  padding: 112px 48px 124px;
+  background-color: #050505;
+  color: #ffffff;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.sectionLight {
+  background-color: #ffffff;
+  color: #08091b;
+  padding: 116px 48px 84px;
+}
+
+.sectionRoundedTop {
+  border-radius: 40px 40px 0 0;
+  margin-top: -40px;
+  z-index: 20;
+}
+
+.sectionLight .mainHeading {
+  color: #08091b;
+}
+
+.sectionLight .headerDescription {
+  color: rgba(8, 9, 27, 0.7);
+}
+
+.sectionLight .cardExpanded {
+  box-shadow: 0 24px 56px -18px rgba(8, 9, 27, 0.16);
+}
+
+.sectionLight .themeLavender {
+  border-color: rgba(8, 9, 27, 0.09);
+}
+
+.sectionLight .themePeriwinkle {
+  border-color: rgba(41, 57, 245, 0.14);
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ==========================================================================
+   SECTION HEADER
+   ========================================================================== */
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 52px;
+}
+
+.mainHeading {
+  font-size: clamp(2.85rem, 6.4vw, 5.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.headingThin {
+  font-family: var(--font-urbanist), var(--font-inter), sans-serif;
+  font-weight: 600;
+}
+
+.headingSerif {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.headerDescription {
+  max-width: 340px;
+  font-family: var(--font-inter), var(--font-urbanist), sans-serif;
+  font-size: 0.94rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+  padding-bottom: 6px;
+}
+
+/* ==========================================================================
+   4-CARD ASYMMETRIC ROW
+   ========================================================================== */
+.cardsRow {
+  display: flex;
+  gap: 18px;
+  width: 100%;
+  height: 532px;
+  align-items: stretch;
+}
+
+.card {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition:
+    flex 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease;
+}
+
+.cardExpanded {
+  flex: 3.1;
+  cursor: default;
+  box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.75);
+}
+
+.cardCollapsed {
+  flex: 1;
+  cursor: pointer;
+}
+
+.cardCollapsed:focus-visible {
+  outline: 2px solid #5773ff;
+  outline-offset: 3px;
+}
+
+/* Card Palette Themes */
+.themeRoyalBlue {
+  background: linear-gradient(145deg, #252994 0%, #1d217c 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.themeDarkNavy {
+  background: linear-gradient(160deg, #0a0d26 0%, #050716 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.themeLavender {
+  background: linear-gradient(160deg, #f2f4ff 0%, #e7eafc 100%);
+  color: #0b1026;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.themePeriwinkle {
+  background: linear-gradient(160deg, #b6bffe 0%, #9faaf9 100%);
+  color: #0b1026;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* ==========================================================================
+   EXPANDED FEATURED CARD LAYOUT (GRID PREVENTS ALL TEXT / MEDIA OVERLAP)
+   ========================================================================== */
+.expandedLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 24px;
+  width: 100%;
+  height: 100%;
+  padding: 32px;
+}
+
+.expandedLeft {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.expandedTop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.cardNumber {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0.78;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.cardTitleExpanded {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 2.2vw, 2.28rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+
+.cardDescription {
+  font-family: var(--font-inter), var(--font-urbanist), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  opacity: 0.88;
+  margin: 0 0 16px;
+  max-width: 100%;
+}
+
+.tagsColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+}
+
+.outlineTag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 5px 13px;
+  border-radius: 9999px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.74rem;
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: 0.005em;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.outlineTagLight {
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.outlineTagDark {
+  border: 1px solid rgba(11, 16, 38, 0.24);
+  background: rgba(255, 255, 255, 0.36);
+  color: #0b1026;
+}
+
+.exploreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-inter), var(--font-urbanist), sans-serif;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+  width: fit-content;
+  flex-shrink: 0;
+}
+
+.exploreLink:hover {
+  opacity: 1;
+}
+
+.exploreText {
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+
+.exploreArrow {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.exploreLink:hover .exploreArrow {
+  transform: translateX(4px);
+}
+
+.expandedMedia {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #070b22;
+}
+
+/* ==========================================================================
+   COLLAPSED VERTICAL CARD LAYOUT (FLEX COLUMN PREVENTS HEADER / MEDIA OVERLAP)
+   ========================================================================== */
+.collapsedLayout {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  height: 100%;
+  padding: 26px 18px 18px;
+}
+
+.collapsedTop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 4px;
+  min-height: 82px;
+  flex-shrink: 0;
+}
+
+.cardTitleCollapsed {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.18rem, 1.38vw, 1.44rem);
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.collapsedMedia {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: #070b22;
+}
+
+.mediaImg {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cardCollapsed:hover .mediaImg {
+  transform: scale(1.06);
+}
+
+.cardExpanded:hover .mediaImg {
+  transform: scale(1.03);
+}
+
+.mediaGradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 9, 28, 0.04) 0%,
+    rgba(6, 9, 28, 0.14) 65%,
+    rgba(6, 9, 28, 0.34) 100%
+  );
+  pointer-events: none;
+}
+
+.mediaGradientCollapsed {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 8, 28, 0.06) 0%,
+    rgba(5, 8, 28, 0.16) 55%,
+    rgba(5, 8, 28, 0.56) 100%
+  );
+  pointer-events: none;
+}
+
+.plusButton {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: #0b1026;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.plusButtonLightCard {
+  box-shadow: 0 6px 16px rgba(11, 16, 38, 0.22);
+}
+
+.plusIcon {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cardCollapsed:hover .plusButton,
+.plusButton:hover {
+  transform: scale(1.08);
+}
+
+.cardCollapsed:hover .plusIcon,
+.plusButton:hover .plusIcon {
+  transform: rotate(90deg);
+}
+
+.plusButton:focus-visible {
+  outline: 2px solid #5773ff;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .section {
+    padding: 96px 32px 108px;
+  }
+
+  .sectionLight {
+    padding: 96px 32px 72px;
+  }
+
+  .cardsRow {
+    height: 512px;
+    gap: 14px;
+  }
+
+  .expandedLayout {
+    padding: 26px;
+    gap: 20px;
+  }
+
+  .collapsedTop {
+    min-height: 76px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 84px 24px 96px;
+  }
+
+  .sectionLight {
+    padding: 80px 24px 64px;
+  }
+
+  .headerRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 40px;
+  }
+
+  .headerDescription {
+    max-width: 480px;
+    padding-bottom: 0;
+  }
+
+  .cardsRow {
+    flex-direction: column;
+    min-height: 0;
+    height: auto;
+    gap: 16px;
+  }
+
+  .card,
+  .cardExpanded,
+  .cardCollapsed {
+    flex: none;
+    width: 100%;
+    height: auto;
+  }
+
+  .expandedLayout {
+    grid-template-columns: 1.05fr 0.95fr;
+    min-height: 440px;
+    padding: 28px;
+  }
+
+  .expandedMedia {
+    min-height: 360px;
+  }
+
+  .collapsedLayout {
+    flex-direction: row;
+    align-items: center;
+    padding: 20px 24px;
+    gap: 20px;
+  }
+
+  .collapsedTop {
+    flex: 1;
+    min-height: auto;
+    padding: 0;
+  }
+
+  .cardNumber {
+    margin-bottom: 8px;
+  }
+
+  .cardTitleCollapsed {
+    font-size: 1.55rem;
+  }
+
+  .collapsedMedia {
+    width: 150px;
+    flex: none;
+    height: 112px;
+  }
+
+  .plusButton {
+    bottom: 10px;
+    left: 10px;
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 680px) {
+  .section {
+    padding: 68px 16px 80px;
+  }
+
+  .sectionLight {
+    padding: 64px 16px 56px;
+  }
+
+  .mainHeading {
+    font-size: clamp(2.45rem, 11vw, 3.2rem);
+  }
+
+  .card {
+    border-radius: 26px;
+  }
+
+  .expandedLayout {
+    grid-template-columns: 1fr;
+    padding: 24px 20px 20px;
+    gap: 22px;
+    min-height: auto;
+  }
+
+  .cardDescription {
+    font-size: 0.92rem;
+  }
+
+  .expandedMedia {
+    min-height: 300px;
+    aspect-ratio: 3 / 4;
+    height: auto;
+  }
+
+  .collapsedLayout {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .cardTitleCollapsed {
+    font-size: 1.32rem;
+  }
+
+  .collapsedMedia {
+    width: 116px;
+    height: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .mediaImg,
+  .plusButton,
+  .plusIcon,
+  .exploreArrow {
+    transition: none;
+  }
+}

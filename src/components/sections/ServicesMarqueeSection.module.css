@@ -1,0 +1,283 @@
+/* ==========================================================================
+   ORIGAMIE — PILLS (SERVICES MARQUEE SECTION)
+   Luminous Gradient Theme • Fluid Kinetic Ticker • High-Contrast Design
+   ========================================================================== */
+
+.aboutSection {
+  background: 
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(59, 82, 255, 0.28) 0%, transparent 70%),
+    radial-gradient(circle 500px at 15% 25%, rgba(0, 71, 255, 0.2) 0%, transparent 60%),
+    radial-gradient(circle 600px at 85% 35%, rgba(59, 130, 246, 0.22) 0%, transparent 65%),
+    linear-gradient(180deg, #020617 0%, #041261 14%, #061F8F 32%, #113BBF 58%, #7296FF 85%, #EEF4FF 96%, #FFFFFF 100%);
+  padding: 110px 0 85px;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.aboutHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 1280px;
+  margin-bottom: 56px;
+  padding: 0 48px;
+  color: #FFFFFF;
+}
+
+.aboutTitle {
+  font-family: var(--font-urbanist), sans-serif;
+  font-size: var(--section-title-size);
+  line-height: var(--section-title-line-height);
+  font-weight: 600;
+  max-width: 580px;
+  letter-spacing: var(--section-title-letter-spacing);
+  color: #FFFFFF;
+}
+
+.aboutTitle span {
+  font-family: var(--font-playfair), serif;
+  font-style: italic;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.aboutDesc {
+  max-width: 440px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 400;
+}
+
+.marqueeWrapper {
+  width: 100%;
+  overflow: hidden;
+  padding-bottom: 40px;
+  cursor: grab;
+}
+
+.marqueeWrapper:active {
+  cursor: grabbing;
+}
+
+.pillsSection {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 24px;
+  width: max-content;
+  padding: 0 48px;
+}
+
+.pillCard {
+  background: #FFFFFF;
+  border-radius: 999px;
+  padding: 44px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 250px;
+  min-width: 250px;
+  height: 420px;
+  flex-shrink: 0;
+  border: 1px solid rgba(5, 29, 150, 0.12);
+  box-shadow: 0 12px 35px -10px rgba(5, 29, 150, 0.08);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+}
+
+.pillCard:hover {
+  transform: translateY(-6px);
+  border-color: rgba(59, 82, 255, 0.4);
+  box-shadow: 0 20px 50px -10px rgba(5, 29, 150, 0.16);
+}
+
+.pillIconWrapper {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: rgba(59, 82, 255, 0.08);
+  border: 1px solid rgba(59, 82, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  color: #00178D;
+  transition: transform 0.35s ease;
+}
+
+.pillCard:hover .pillIconWrapper {
+  transform: scale(1.08);
+}
+
+.pillTitle {
+  font-family: var(--font-urbanist), sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #0B1226;
+  letter-spacing: -0.02em;
+}
+
+.pillTitle span {
+  color: #00178D;
+}
+
+.pillDesc {
+  font-size: 0.86rem;
+  color: #64748B;
+  margin-bottom: 20px;
+  line-height: 1.55;
+  padding: 0 8px;
+}
+
+.pillButton {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #00178D;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(0, 23, 141, 0.25);
+}
+
+.pillButton:hover {
+  background: #3B52FF;
+  transform: scale(1.1);
+  box-shadow: 0 6px 18px rgba(59, 82, 255, 0.4);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .aboutSection {
+    padding: 80px 0 50px;
+  }
+
+  .aboutHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 44px;
+    padding: 0 32px;
+  }
+
+  .pillsSection {
+    padding: 0 32px;
+  }
+
+  .aboutDesc {
+    max-width: 100%;
+  }
+
+  .pillCard {
+    width: 220px;
+    min-width: 220px;
+    height: 380px;
+    padding: 36px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .aboutSection {
+    padding: 70px 0 40px;
+  }
+
+  .aboutHeader {
+    padding: 0 20px;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .aboutDesc {
+    font-size: 0.92rem;
+  }
+
+  .pillsSection {
+    gap: 16px;
+    padding: 0 20px;
+  }
+
+  .pillCard {
+    width: 190px;
+    min-width: 190px;
+    height: 350px;
+    padding: 32px 16px;
+  }
+
+  .pillIconWrapper {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 18px;
+  }
+
+  .pillTitle {
+    font-size: 1.2rem;
+  }
+
+  .pillDesc {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .aboutSection {
+    padding: 50px 0 32px;
+  }
+
+  .aboutHeader {
+    padding: 0 16px;
+    margin-bottom: 24px;
+  }
+
+  .aboutDesc {
+    font-size: 0.88rem;
+  }
+
+  .pillsSection {
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .pillCard {
+    width: 165px;
+    min-width: 165px;
+    height: 320px;
+    padding: 26px 12px;
+    border-radius: 999px;
+  }
+
+  .pillIconWrapper {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 14px;
+  }
+
+  .pillTitle {
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+  }
+
+  .pillDesc {
+    font-size: 0.74rem;
+    margin-bottom: 14px;
+    line-height: 1.45;
+  }
+
+  .pillButton {
+    width: 36px;
+    height: 36px;
+  }
+}

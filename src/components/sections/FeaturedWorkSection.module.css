@@ -1,0 +1,477 @@
+/* ==========================================================================
+   ORIGAMIE — SELECTED WORK / FEATURED PROJECTS HOMEPAGE SECTION
+   Midnight Navy (#050819) • Subtle Electric Blue Lighting (#3545F5)
+   ========================================================================== */
+
+.section {
+  position: relative;
+  width: 100%;
+  background-color: #050819;
+  color: #ffffff;
+  padding: 120px 48px 128px;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.ambientGlow {
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(53, 69, 245, 0.18) 0%,
+    rgba(53, 69, 245, 0.05) 48%,
+    rgba(5, 8, 25, 0) 74%
+  );
+  filter: blur(56px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 56px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-urbanist), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5773ff;
+  margin-bottom: 14px;
+}
+
+.heading {
+  font-family: var(--font-urbanist), var(--font-inter), sans-serif;
+  font-size: clamp(2.65rem, 5.2vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.headingSerif {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #5773ff;
+}
+
+.headerRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  max-width: 390px;
+}
+
+.headerDescription {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.94rem;
+  font-weight: 400;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+}
+
+.allWorkLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background-color 0.28s ease, border-color 0.28s ease, transform 0.28s ease;
+}
+
+.allWorkLink:hover {
+  opacity: 1;
+  background-color: #3545f5;
+  border-color: #3545f5;
+  transform: translateY(-1px);
+}
+
+.linkArrow {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.allWorkLink:hover .linkArrow,
+.cardInlineLink:hover .linkArrow {
+  transform: translate(2px, -2px);
+}
+
+/* ==========================================================================
+   FEATURED CASE STUDY CARD
+   ========================================================================== */
+.featuredCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  background-color: #0b1024;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 26px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.35s ease;
+}
+
+.featuredCard:hover {
+  border-color: rgba(87, 115, 255, 0.35);
+}
+
+.featuredMedia {
+  position: relative;
+  min-height: 410px;
+  overflow: hidden;
+  background-color: #070b1a;
+}
+
+.cardImage {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.featuredCard:hover .cardImage,
+.secondaryCard:hover .cardImage {
+  transform: scale(1.04);
+}
+
+.mediaScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 8, 25, 0.06) 0%,
+    rgba(5, 8, 25, 0.22) 70%,
+    rgba(5, 8, 25, 0.45) 100%
+  );
+  pointer-events: none;
+}
+
+.featuredBody {
+  padding: 40px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.metaTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.categoryLabel {
+  display: inline-block;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7c92ff;
+  margin-bottom: 10px;
+}
+
+.metaTopRow .categoryLabel {
+  margin-bottom: 0;
+}
+
+.yearBadge {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.featuredTitle {
+  font-family: var(--font-urbanist), sans-serif;
+  font-size: clamp(1.75rem, 2.5vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0 0 14px;
+}
+
+.cardDescription {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.76);
+  margin: 0 0 22px;
+}
+
+.metricBox {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background-color: rgba(53, 69, 245, 0.14);
+  border: 1px solid rgba(87, 115, 255, 0.3);
+  margin-bottom: 22px;
+}
+
+.metricIcon {
+  color: #7c92ff;
+  flex-shrink: 0;
+}
+
+.metricContent {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.metricValue {
+  font-family: var(--font-urbanist), sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.metricLabel {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.servicesTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.serviceTag {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.primaryActionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: #050819;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.primaryActionBtn:hover {
+  opacity: 1;
+  background-color: #eef2ff;
+  transform: translateY(-1px);
+}
+
+.btnArrow {
+  transition: transform 0.25s ease;
+}
+
+.primaryActionBtn:hover .btnArrow {
+  transform: translate(2px, -2px);
+}
+
+.secondaryActionLink {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 2px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.secondaryActionLink:hover {
+  opacity: 1;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* ==========================================================================
+   SECONDARY STUDIO SHOWCASE GRID
+   ========================================================================== */
+.secondaryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.secondaryCard {
+  display: flex;
+  flex-direction: column;
+  background-color: #0b1024;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  overflow: hidden;
+  transition: border-color 0.35s ease;
+}
+
+.secondaryCard:hover {
+  border-color: rgba(87, 115, 255, 0.35);
+}
+
+.secondaryMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #070b1a;
+}
+
+.secondaryBody {
+  flex: 1;
+  padding: 30px 30px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.secondaryTitle {
+  font-family: var(--font-urbanist), sans-serif;
+  font-size: clamp(1.38rem, 2vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0 0 12px;
+}
+
+.cardInlineLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #ffffff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+  padding-bottom: 3px;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.cardInlineLink:hover {
+  opacity: 1;
+  color: #7c92ff;
+  border-color: #7c92ff;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .section {
+    padding: 96px 28px 104px;
+  }
+
+  .headerRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 42px;
+  }
+
+  .headerRight {
+    max-width: 520px;
+  }
+
+  .featuredCard {
+    grid-template-columns: 1fr;
+  }
+
+  .featuredMedia {
+    min-height: 300px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .featuredBody {
+    padding: 32px 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 76px 18px 84px;
+  }
+
+  .secondaryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .featuredBody {
+    padding: 26px 22px;
+  }
+
+  .secondaryBody {
+    padding: 24px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardImage,
+  .allWorkLink,
+  .linkArrow,
+  .primaryActionBtn,
+  .btnArrow {
+    transition: none;
+  }
+}

@@ -1,0 +1,12 @@
+export { default as HeroSection } from './HeroSection';
+export { default as ServicesMarqueeSection } from './ServicesMarqueeSection';
+export { default as WhyOrigamieSection } from './WhyOrigamieSection';
+export { default as CapabilitiesSection } from './CapabilitiesSection';
+export { default as ProcessTimelineSection } from './ProcessTimelineSection';
+export { default as FeaturedWorkSection } from './FeaturedWorkSection';
+export { default as FaqSection } from './FaqSection';
+export { default as AboutStorySection } from './AboutStorySection';
+export { default as AboutValuesSection } from './AboutValuesSection';
+export { default as ServicesCatalogSection } from './ServicesCatalogSection';
+export { default as WorksShowcaseSection } from './WorksShowcaseSection';
+export { default as ContactSection } from './ContactSection';

@@ -1,33 +1,30 @@
-'use client';
-
-import styles from './page.module.css';
-import Navbar from '@/components/layout/Navbar';
+import type { Metadata } from 'next';
 import {
-  Hero,
-  Pills,
-  Vision,
-  SpatialShowcase,
-  Process,
-  FAQ
-} from '@/components/home';
-import GridFooter from '@/components/layout/GridFooter';
-import SmoothScroll from '@/components/layout/SmoothScroll';
+  HeroSection,
+  ServicesMarqueeSection,
+  WhyOrigamieSection,
+  CapabilitiesSection,
+  ProcessTimelineSection,
+  FeaturedWorkSection,
+  FaqSection,
+} from '@/components/sections';
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: 'Origamie | Creative Studio — Websites & Brands Engineered to Convert',
+  description:
+    'Origamie blends editorial brand design with conversion engineering for founders and marketing teams — typically delivering 2–4x more qualified leads in 90 days.',
+};
+
+export default function HomePage() {
   return (
-    <div className="page-wrapper">
-      <SmoothScroll>
-        <main className={styles.main}>
-          <Navbar />
-          <Hero />
-          <Pills />
-          <Vision />
-          <SpatialShowcase />
-          <Process />
-          <FAQ />
-          <GridFooter />
-        </main>
-      </SmoothScroll>
-    </div>
+    <main className="pageMainLight">
+      <HeroSection />
+      <ServicesMarqueeSection />
+      <WhyOrigamieSection />
+      <CapabilitiesSection />
+      <ProcessTimelineSection />
+      <FeaturedWorkSection />
+      <FaqSection />
+    </main>
   );
 }
