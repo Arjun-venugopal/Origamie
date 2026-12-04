@@ -46,7 +46,7 @@ export default function Header() {
           >
             <span className={styles.logoStack}>
               <span className={styles.logoWordmark}>
-                <span className={styles.logoAccent}>o</span>rigamie
+                <span className={styles.logoAccent}>O</span>rigamie
               </span>
               <span className={styles.logoSublabel}>{COMPANY_INFO.subLabel}</span>
             </span>

@@ -41,7 +41,7 @@ export interface SpecialistService {
   href: string;
 }
 
-export type DisciplineTheme = 'dark-blue' | 'electric-blue' | 'blue' | 'light-blue';
+export type DisciplineTheme = 'royal-blue' | 'dark-blue' | 'light-lavender' | 'periwinkle';
 
 export interface ServiceDiscipline {
   id: string;
@@ -51,6 +51,8 @@ export interface ServiceDiscipline {
   tags: string[];
   image: string;
   imageAlt: string;
+  imagePosition?: string;
+  collapsedImagePosition?: string;
   href: string;
   theme: DisciplineTheme;
   isLight: boolean;

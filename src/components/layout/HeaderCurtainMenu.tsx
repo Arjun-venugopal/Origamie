@@ -62,7 +62,7 @@ export default function HeaderCurtainMenu({
             >
               <span className={styles.logoStack}>
                 <span className={styles.logoWordmark}>
-                  <span className={styles.logoAccent}>o</span>rigamie
+                  <span className={styles.logoAccent}>O</span>rigamie
                 </span>
                 <span className={styles.logoSublabel}>{COMPANY_INFO.subLabel}</span>
               </span>
@@ -89,9 +89,8 @@ export default function HeaderCurtainMenu({
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`${styles.mobileNavLink} ${
-                      isActive ? styles.mobileNavLinkActive : ''
-                    }`}
+                    className={`${styles.mobileNavLink} ${isActive ? styles.mobileNavLinkActive : ''
+                      }`}
                     aria-current={isActive ? 'page' : undefined}
                     onClick={onClose}
                   >

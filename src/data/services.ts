@@ -121,7 +121,7 @@ export const CAPABILITY_DISCIPLINES: ServiceDiscipline[] = [
     title: 'Branding',
     exploreLabel: 'Explore Branding',
     description:
-      'We build distinctive brand identities that communicate your values, establish recognition and create a lasting impression.',
+      'We craft distinctive brand identities and positioning systems that communicate your values, command attention and create lasting recognition.',
     tags: [
       'Logo & Visual Identity',
       'Brand Strategy & Positioning',
@@ -130,8 +130,10 @@ export const CAPABILITY_DISCIPLINES: ServiceDiscipline[] = [
     ],
     image: '/images/services/branding-mockup.jpg',
     imageAlt: 'Origamie luxury textured cardstock hangtag branding mockup on navy fabric',
+    imagePosition: 'center center',
+    collapsedImagePosition: 'center center',
     href: '/services',
-    theme: 'dark-blue',
+    theme: 'royal-blue',
     isLight: false,
   },
   {
@@ -139,7 +141,7 @@ export const CAPABILITY_DISCIPLINES: ServiceDiscipline[] = [
     title: 'Digital Marketing',
     exploreLabel: 'Explore Digital Marketing',
     description:
-      'We create strategic digital campaigns that connect your business with the right audience and generate meaningful growth.',
+      'Marketing built to be measured, not just admired. From technical SEO and content to paid campaigns on Meta and Google, we manage the full funnel.',
     tags: [
       'Meta & Instagram Ads',
       'Google Search Campaigns',
@@ -148,8 +150,10 @@ export const CAPABILITY_DISCIPLINES: ServiceDiscipline[] = [
     ],
     image: '/images/services/marketing-mockup.jpg',
     imageAlt: 'Origamie smartphone social media campaign mockup on midnight blue pedestal',
+    imagePosition: 'center center',
+    collapsedImagePosition: 'center center',
     href: '/services',
-    theme: 'electric-blue',
+    theme: 'dark-blue',
     isLight: false,
   },
   {
@@ -157,7 +161,7 @@ export const CAPABILITY_DISCIPLINES: ServiceDiscipline[] = [
     title: 'Website Development',
     exploreLabel: 'Explore Website Development',
     description:
-      'We design and develop high-performing websites that combine beautiful interfaces, seamless experiences and business-focused functionality.',
+      'Your website is often the first real interaction someone has with your business. We design and engineer fast, conversion-focused sites built to scale.',
     tags: [
       'Custom Website Design',
       'Next.js & React Development',
@@ -166,8 +170,10 @@ export const CAPABILITY_DISCIPLINES: ServiceDiscipline[] = [
     ],
     image: '/images/services/web-mockup.jpg',
     imageAlt: 'Origamie luxury dark-mode editorial website displayed on a modern laptop',
+    imagePosition: 'center 48%',
+    collapsedImagePosition: 'center 48%',
     href: '/services',
-    theme: 'blue',
+    theme: 'light-lavender',
     isLight: true,
   },
   {
@@ -175,7 +181,7 @@ export const CAPABILITY_DISCIPLINES: ServiceDiscipline[] = [
     title: 'Video Production',
     exploreLabel: 'Explore Video Production',
     description:
-      'From creative concepts to final production, we create engaging visual content that brings your brand story to life.',
+      'From creative direction and studio shoots to final color grade, we produce commercial films and motion craft that elevate your brand story.',
     tags: [
       'Commercial Brand Films',
       'Product Showcase Reels',
@@ -184,8 +190,10 @@ export const CAPABILITY_DISCIPLINES: ServiceDiscipline[] = [
     ],
     image: '/images/services/video-mockup.jpg',
     imageAlt: 'Cinema camera rig filming a luxury bottle inside a moody blue production studio',
+    imagePosition: 'center 46%',
+    collapsedImagePosition: '68% 46%',
     href: '/services',
-    theme: 'light-blue',
+    theme: 'periwinkle',
     isLight: true,
   },
 ];
